@@ -50,7 +50,7 @@ const schema = {
   },
 }
 
-const ticker = ['Vulcanizare', 'Revizii', 'Schimb ulei', 'Filtre', 'Aer condiționat', 'Echilibrare', 'Centrare', 'Autorizat R.A.R.']
+const ticker = ['Vulcanizare', 'Revizii', 'Schimb ulei', 'Filtre', 'Aer condiționat', 'Echilibrare', 'Autorizat R.A.R.']
 
 const steps = [
   { n: '01', t: 'Suni sau scrii', d: 'Spui ce are mașina. Îți spunem pe loc dacă și când te putem primi.' },

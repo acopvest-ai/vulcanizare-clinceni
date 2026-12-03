@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { BUSINESS, telLink, whatsappLink } from '@/lib/site'
 import { services } from '@/content/services'
 import { ArrowUpRight, PhoneIcon, WhatsAppIcon } from './icons'
+import { MobileMenu } from './mobile-menu'
 
 export function Brand() {
   return (
@@ -28,10 +29,13 @@ export function SiteHeader() {
         <Link href="/#atelier">Atelier</Link>
         <Link href="/#contact">Contact</Link>
       </nav>
-      <a className="header-call" href={telLink}>
-        <PhoneIcon />
-        <span>{BUSINESS.phone}</span>
-      </a>
+      <div className="header-actions">
+        <a className="header-call" href={telLink}>
+          <PhoneIcon />
+          <span>{BUSINESS.phone}</span>
+        </a>
+        <MobileMenu />
+      </div>
     </header>
   )
 }

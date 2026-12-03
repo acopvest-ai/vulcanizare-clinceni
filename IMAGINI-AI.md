@@ -27,7 +27,6 @@ Lipește blocul acesta la finalul fiecărui prompt, ca imaginile să arate ca o 
 | vulcanizare | `public/images/vulcanizare.jpg` | 4:5 | /servicii/vulcanizare |
 | schimb-anvelope | `public/images/schimb-anvelope.jpg` | 4:5 | /servicii/schimb-anvelope |
 | echilibrare-roti | `public/images/echilibrare-roti.jpg` | 4:5 | /servicii/echilibrare-roti |
-| centrare-roti | `public/images/centrare-roti.jpg` | 4:5 | /servicii/centrare-roti |
 | revizii-ulei-filtre | `public/images/revizii-ulei-filtre.jpg` | 4:5 | /servicii/revizii-schimb-ulei-filtre |
 | aer-conditionat | `public/images/aer-conditionat.jpg` | 4:5 | /servicii/aer-conditionat |
 | reparatii-rapide | `public/images/reparatii-rapide.jpg` | 4:5 | /servicii/reparatii-auto-rapide |
@@ -60,9 +59,6 @@ A tyre changer machine in action: a dark alloy wheel is clamped on the turntable
 
 ### echilibrare-roti (4:5)
 A wheel balancing machine with an alloy wheel spinning (slight motion blur on the spokes) and its digital display glowing softly with no readable numbers. A hand holds a strip of adhesive balance weights in the foreground, in sharp focus. `--ar 4:5`
-
-### centrare-roti (4:5)
-A low-angle shot of the front wheel of a car on an alignment platform. A wheel alignment clamp is attached to the rim, and thin beams of red laser light run across the floor. A precise, technical, calm mood. `--ar 4:5`
 
 ### revizii-ulei-filtre (4:5)
 Golden engine oil pours in a smooth stream from an unbranded jug into the engine's filler neck, backlit so the oil glows amber. A new oil filter and an air filter sit on a clean shop towel nearby. Close-up, with the engine bay out of focus. `--ar 4:5`

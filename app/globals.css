@@ -1329,9 +1329,117 @@ html[data-palette="signal"] .brand-logo-light {
   }
 }
 
+/* ───────────────────────── Mobile menu ───────────────────────── */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.menu-toggle {
+  display: none;
+  position: relative;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--fg);
+  cursor: pointer;
+}
+.menu-toggle span {
+  position: absolute;
+  left: 50%;
+  width: 1.05rem;
+  height: 1.5px;
+  margin-left: -0.525rem;
+  background: currentColor;
+  transition:
+    transform 0.4s var(--ease-out),
+    top 0.4s var(--ease-out);
+}
+.menu-toggle span:first-child {
+  top: calc(50% - 3.5px);
+}
+.menu-toggle span:last-child {
+  top: calc(50% + 2.5px);
+}
+.menu-toggle[aria-expanded='true'] span:first-child {
+  top: calc(50% - 0.75px);
+  transform: rotate(45deg);
+}
+.menu-toggle[aria-expanded='true'] span:last-child {
+  top: calc(50% - 0.75px);
+  transform: rotate(-45deg);
+}
+/* Header has backdrop-filter, so it is the containing block: anchor the panel to its bottom edge. */
+.mobile-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: calc(100dvh - var(--header-h));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.75rem var(--pad) 7rem;
+  background: var(--bg);
+  color: var(--fg);
+  border-top: 1px solid var(--line);
+}
+.mobile-menu[hidden] {
+  display: none;
+}
+.mobile-menu .label {
+  margin-bottom: 0.75rem;
+}
+.mobile-menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mobile-menu-services a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-stretch: 110%;
+}
+.mobile-menu-services a[aria-current='page'],
+.mobile-menu-services a:active {
+  color: var(--signal);
+}
+.mobile-menu-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 1.75rem !important;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.mobile-menu-links a {
+  display: inline-block;
+  padding: 0.5rem 0;
+}
+html.menu-open {
+  overflow: hidden;
+}
+
 /* ───────────────────────── Responsive ───────────────────────── */
 @media (max-width: 1100px) {
   .site-nav {
+    display: none;
+  }
+  .menu-toggle {
+    display: inline-block;
+  }
+}
+@media (min-width: 1101px) {
+  .mobile-menu {
     display: none;
   }
 }

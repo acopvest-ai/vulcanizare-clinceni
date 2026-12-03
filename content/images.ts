@@ -22,7 +22,6 @@ export const images = {
   vulcanizare: slot('vulcanizare', 'Reparație de anvelopă la vulcanizare, Clinceni', '4/5', 'Vulcanizare'),
   'schimb-anvelope': slot('schimb-anvelope', 'Montaj anvelope pe jantă la Wheels Auto Service', '4/5', 'Schimb anvelope'),
   'echilibrare-roti': slot('echilibrare-roti', 'Roată pe mașina de echilibrat', '4/5', 'Echilibrare'),
-  'centrare-roti': slot('centrare-roti', 'Verificarea alinierii roților', '4/5', 'Centrare'),
   'revizii-schimb-ulei-filtre': slot('revizii-ulei-filtre', 'Schimb de ulei de motor și filtre la revizie', '4/5', 'Revizie ulei + filtre'),
   'aer-conditionat': slot('aer-conditionat', 'Încărcarea instalației de aer condiționat auto cu stația dedicată', '4/5', 'Aer condiționat'),
   'reparatii-auto-rapide': slot('reparatii-rapide', 'Mecanic lucrând sub capota unei mașini', '4/5', 'Mici reparații'),
