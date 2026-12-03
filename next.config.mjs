@@ -6,6 +6,9 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [{ source: '/servicii/verificare-frane', destination: '/#servicii', permanent: true }]
+  },
   async headers() {
     return [
       {

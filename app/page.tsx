@@ -1,88 +1,248 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, CircleDot, Disc3, MapPin, Phone, ShieldCheck, Wrench } from 'lucide-react'
-import { Reveal, WordReveal } from '@/components/motion-reveal'
-import { BUSINESS, MobileCall, SiteFooter, SiteHeader } from '@/components/site-chrome'
-
-const services = [
-  { slug: 'vulcanizare', icon: Disc3, title: 'Vulcanizare', text: 'Pană? Pierde aer? Adu roata. Găsim de unde suflă și o punem pe picioare.' },
-  { slug: 'echilibrare-roti', icon: CircleDot, title: 'Echilibrare roți', text: 'Volanul joacă hora? Echilibrăm roțile și-l învățăm să stea drept.' },
-  { slug: 'centrare-roti', icon: Disc3, title: 'Centrare roți', text: 'Mașina trage într-o parte? Verificăm alinierea roților, nu ghicim.' },
-  { slug: 'schimb-anvelope', icon: Wrench, title: 'Schimb anvelope', text: 'Schimb de sezon și montaj atent. Tu aduci roțile, noi facem treaba.' },
-  { slug: 'reparatii-auto-rapide', icon: Wrench, title: 'Reparații auto rapide', text: 'Mici reparații și verificări. Fără telenovele, cu explicații pe românește.' },
-  { slug: 'verificare-frane', icon: ShieldCheck, title: 'Verificare frâne', text: 'Frâna face zgomot? O ascultăm înainte să strige mai tare.' },
-]
-
-const localBusinessSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'AutoRepair',
-  name: BUSINESS.name,
-  telephone: BUSINESS.phone,
-  areaServed: [
-    { '@type': 'Place', name: 'Clinceni, Ilfov, România' },
-    { '@type': 'AdministrativeArea', name: 'București și zona metropolitană' },
-    { '@type': 'Place', name: 'Zonă de servicii până la 60 km în jurul Clinceni, Ilfov; disponibilitatea se confirmă telefonic' },
-  ],
-  knowsLanguage: 'ro',
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Vulcanizare și service auto rapid',
-    itemListElement: services.map((service) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: service.title } })),
-  },
-}
+import { Hero } from '@/components/home/hero'
+import { Reveal } from '@/components/motion/reveal'
+import { MobileCall, SiteFooter, SiteHeader } from '@/components/site/chrome'
+import { ArrowRight, ArrowUpRight, CheckIcon, PhoneIcon, PinIcon, WhatsAppIcon } from '@/components/site/icons'
+import { ImgSlot } from '@/components/site/img-slot'
+import { RarSeal } from '@/components/site/rar-seal'
+import { images } from '@/content/images'
+import { services } from '@/content/services'
+import { BUSINESS, telLink, whatsappLink } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Service Auto Rapid Clinceni | Vulcanizare & Reparații Auto' },
-  description: 'Service Auto Rapid în Clinceni, Ilfov: vulcanizare, echilibrare și centrare roți, schimb anvelope și mici reparații auto. Sună la +40 750 207 089. Zonă de servicii până la 60 km.',
-  keywords: ['service auto Clinceni', 'vulcanizare Clinceni', 'vulcanizare Ilfov', 'service auto București', 'echilibrare roți Clinceni', 'centrare roți Ilfov', 'reparații auto rapide Clinceni'],
+  title: { absolute: 'Service Auto Rapid Clinceni | Service autorizat R.A.R. · Vulcanizare, Revizii, A/C' },
+  description:
+    'Service auto autorizat R.A.R. în Clinceni, Ilfov: vulcanizare, schimb anvelope, echilibrare, revizii cu schimb ulei și filtre, încărcare aer condiționat. Sună: +40 750 207 089.',
+  keywords: [
+    'service auto Clinceni',
+    'service autorizat RAR Clinceni',
+    'vulcanizare Clinceni',
+    'schimb ulei Clinceni',
+    'încărcare freon Clinceni',
+    'service auto Ilfov',
+    'service auto Bragadiru',
+  ],
   openGraph: {
-    title: 'Service Auto Rapid · Clinceni. Roata face figuri? O rezolvăm.',
-    description: 'Vulcanizare și mici reparații auto în Clinceni, București și zona de până la 60 km.',
+    title: 'Service Auto Rapid · Clinceni. Service autorizat R.A.R.',
+    description: 'Vulcanizare, revizii, schimb ulei și filtre, încărcare A/C. Atelier autorizat R.A.R. în Clinceni, lângă București.',
     locale: 'ro_RO',
     type: 'website',
   },
 }
 
+const heroImage = fs.existsSync(path.join(process.cwd(), 'public', images.heroWide.src)) ? images.heroWide : images.hero
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AutoRepair',
+  name: BUSINESS.name,
+  telephone: BUSINESS.phone,
+  address: { '@type': 'PostalAddress', addressLocality: BUSINESS.locality, addressRegion: BUSINESS.region, addressCountry: 'RO' },
+  areaServed: ['Clinceni', 'Bragadiru', 'Cornetu', 'Domnești', 'Ilfov', 'București'],
+  knowsLanguage: 'ro',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Servicii auto',
+    itemListElement: services.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name } })),
+  },
+}
+
+const ticker = ['Vulcanizare', 'Revizii', 'Schimb ulei', 'Filtre', 'Aer condiționat', 'Echilibrare', 'Centrare', 'Autorizat R.A.R.']
+
+const steps = [
+  { n: '01', t: 'Suni sau scrii', d: 'Spui ce are mașina. Îți spunem pe loc dacă și când te putem primi.' },
+  { n: '02', t: 'Verificăm', d: 'Ne uităm, îți explicăm ce am găsit și îți spunem prețul înainte.' },
+  { n: '03', t: 'Confirmi, lucrăm', d: 'Facem doar ce ai aprobat. Pleci cu mașina și cu explicațiile.' },
+]
+
 export default function Home() {
   return (
-    <main className="site-shell">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
+    <main id="continut">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <SiteHeader />
+      <Hero image={heroImage} />
 
-      <section className="hero">
-        <Image className="hero-photo" src="/garage-hero.png" alt="Mecanic pregătind o roată la Service Auto Rapid" fill priority sizes="100vw" />
-        <div className="hero-shade" />
-        <div className="hero-grain" />
-        <div className="hero-content">
-          <p className="eyebrow"><span className="eyebrow-line" /> SERVICE AUTO RAPID · CLINCENI</p>
-          <WordReveal text="Roata face figuri?" className="hero-title" />
-          <WordReveal text="Noi îi venim de hac." className="hero-title hero-title-accent" eyebrow />
-          <Reveal delay={0.48}><p className="hero-lede">Vulcanizare, roți și mici reparații auto. Tu suni. Noi găsim loc. Tu-ți vezi de drum.</p></Reveal>
-          <Reveal delay={0.62} className="hero-actions"><a className="button button-orange" href={`tel:${BUSINESS.phoneLink}`}><Phone aria-hidden="true" size={17} /> Sună: +40 750 207 089</a><a className="button button-ghost" href="#servicii">Vezi ce reparăm <ArrowDown aria-hidden="true" size={16} /></a></Reveal>
-          <Reveal delay={0.76} className="hero-proof"><span><Check aria-hidden="true" size={14} /> Te primim și fără programare</span><span><Check aria-hidden="true" size={14} /> Clinceni · până la 60 km</span></Reveal>
+      {/* Ticker */}
+      <div className="ticker" aria-hidden="true">
+        <div className="ticker-track">
+          {[...ticker, ...ticker].map((t, i) => (
+            <span key={i}>
+              {t}
+              <i />
+            </span>
+          ))}
         </div>
-        <div className="hero-stamp" aria-label="Service rapid în Clinceni"><span>FĂRĂ VORBE<br />GOALE</span><Disc3 aria-hidden="true" size={24} /></div>
-        <div className="hero-caption">ÎNTÂI VERIFICĂM. APOI REPARĂM.</div>
-      </section>
+      </div>
 
-      <div className="service-ticker" aria-label="Vulcanizare · Echilibrare roți · Reparații auto"><div className="ticker-track"><span>VULCANIZARE <Disc3 aria-hidden="true" /></span><span>ECHILIBRARE ROȚI <CircleDot aria-hidden="true" /></span><span>REPARAȚII AUTO <Wrench aria-hidden="true" /></span><span>CLINCENI, ILFOV <MapPin aria-hidden="true" /></span><span aria-hidden="true">VULCANIZARE <Disc3 /></span><span aria-hidden="true">ECHILIBRARE ROȚI <CircleDot /></span><span aria-hidden="true">REPARAȚII AUTO <Wrench /></span><span aria-hidden="true">CLINCENI, ILFOV <MapPin /></span></div></div>
+      {/* Manifesto: letter fill on scroll */}
+      <Reveal className="manifesto container" data-palette="carbon" aria-label="Despre noi">
+        <p className="label" data-fade>
+          <span className="label-line" /> Atelierul
+        </p>
+        <p className="manifesto-text" data-fill>
+          Un atelier mic din Clinceni, <span className="accent">autorizat R.A.R.</span>, care face puține lucruri și le face bine. Roți, revizii, aer condiționat. Îți spunem ce am găsit <em>înainte</em> să punem mâna pe cheie.
+        </p>
+      </Reveal>
 
-      <section className="quick-strip" aria-label="De ce Service Auto Rapid"><Reveal className="quick-item"><span className="quick-icon"><Disc3 aria-hidden="true" /></span><span><b>Fără bla-bla</b><small>Îți spunem pe șleau</small></span></Reveal><Reveal className="quick-item" delay={0.08}><span className="quick-icon"><MapPin aria-hidden="true" /></span><span><b>Clinceni și împrejurimi</b><small>Zonă de servicii până la 60 km</small></span></Reveal><Reveal className="quick-item" delay={0.16}><span className="quick-icon"><ShieldCheck aria-hidden="true" /></span><span><b>Cu cap și cu grijă</b><small>Siguranța nu-i loc de ghicit</small></span></Reveal></section>
+      {/* Services */}
+      <Reveal className="services container" id="servicii" data-palette="bone">
+        <div className="section-head">
+          <p className="label" data-fade>
+            <span className="label-line" /> Servicii · 0{services.length}
+          </p>
+          <h2 className="display" data-split>
+            Ce facem <em>în atelier.</em>
+          </h2>
+          <p className="section-lede" data-fade data-delay="0.15">
+            Fără liste nesfârșite. Doar lucrările pe care le facem zilnic și le putem garanta.
+          </p>
+        </div>
+        <ol className="service-rows">
+          {services.map((s, i) => (
+            <li key={s.slug} data-fade>
+              <Link className="service-row" href={`/servicii/${s.slug}`}>
+                <span className="service-row-n">{String(i + 1).padStart(2, '0')}</span>
+                <span className="service-row-name">{s.name}</span>
+                <span className="service-row-short">{s.short}</span>
+                <span className="service-row-go">
+                  <ArrowUpRight />
+                </span>
+              </Link>
+              <span className="service-row-rule" data-line />
+            </li>
+          ))}
+        </ol>
+      </Reveal>
 
-      <section className="services-section" id="servicii">
-        <div className="section-heading"><Reveal><p className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> ATELIERUL NOSTRU DE TREABĂ</p><h2>Ce face <em>mașina?</em><br />Noi ne prindem.</h2></Reveal><Reveal delay={0.14}><p>De la pană la vibrații și mici reparații. Spui ce-a pățit mașina, noi ne uităm sub capotă — fără basme și fără reparații inventate.</p></Reveal></div>
-        <div className="service-grid">{services.map(({ slug, icon: Icon, title, text }, index) => <Reveal className="service-card-wrap" delay={index * 0.055} key={slug}><Link className="service-card" href={`/servicii/${slug}`}><div className="service-card-top"><span className="service-icon"><Icon aria-hidden="true" size={22} /></span><span className="service-number">0{index + 1}</span></div><h3>{title}</h3><p>{text}</p><span className="card-link">Află cum o rezolvăm <ArrowUpRight aria-hidden="true" size={16} /></span></Link></Reveal>)}</div>
-        <Reveal className="services-bottom"><span>Nu știi ce-i stricat? Nici nu trebuie să știi.</span><a href={`tel:${BUSINESS.phoneLink}`}>Sună. Ne uităm noi. <ArrowRight aria-hidden="true" size={16} /></a></Reveal>
-      </section>
+      {/* RAR */}
+      <Reveal className="rar" id="rar" data-palette="carbon">
+        <p className="rar-giant" data-drift="left" aria-hidden="true">
+          R.A.R. R.A.R.
+        </p>
+        <div className="rar-grid container">
+          <ImgSlot name="rar" className="rar-img" />
+          <div className="rar-copy">
+            <p className="label" data-fade>
+              <span className="label-line" /> Autorizare
+            </p>
+            <h2 className="display" data-split>
+              Autorizat <em>R.A.R.</em>
+            </h2>
+            <p className="rar-text" data-fill>
+              Suntem service autorizat de Registrul Auto Român. Asta înseamnă dotări verificate, proceduri respectate și răspundere pentru fiecare lucrare.
+            </p>
+            <ul className="checks" data-stagger>
+              <li>
+                <CheckIcon /> Autorizație R.A.R. {BUSINESS.rarNumber}
+              </li>
+              <li>
+                <CheckIcon /> Lucrări documentate, cu deviz și factură
+              </li>
+              <li>
+                <CheckIcon /> Piese și consumabile conform specificației
+              </li>
+            </ul>
+            <div className="rar-seal-wrap" data-fade data-delay="0.2">
+              <RarSeal />
+            </div>
+          </div>
+        </div>
+      </Reveal>
 
-      <section className="promise" id="de-ce-noi"><div className="promise-visual"><div className="promise-image" /><div className="promise-stamp"><span>REPEDE<br />ȘI CORECT</span><Disc3 aria-hidden="true" size={22} /></div><div className="promise-note">GARAGE TALK? NU.<br /><b>REZOLVARE, DA.</b></div></div><div className="promise-copy"><Reveal><p className="eyebrow"><span className="eyebrow-line" /> MEȘTEREȘTE CU CAP</p><h2>Mică belea?<br /><em>Nu-i capăt de lume.</em></h2><p>Service Auto Rapid e atelierul din Clinceni pentru vulcanizare, roți și reparații punctuale. Ne mișcăm iute, vorbim drept și nu-ți vindem povești cu balauri.</p><ul><li><Check aria-hidden="true" size={17} /> Îți explicăm ce-am găsit</li><li><Check aria-hidden="true" size={17} /> Confirmi înainte de lucrare</li><li><Check aria-hidden="true" size={17} /> Ne străduim să-ți găsim loc</li></ul><a className="button button-orange" href={`tel:${BUSINESS.phoneLink}`}>Hai, dă-ne un telefon <ArrowRight aria-hidden="true" size={17} /></a></Reveal></div></section>
+      {/* Process */}
+      <Reveal className="process container" id="atelier" data-palette="bone">
+        <div className="process-head">
+          <p className="label" data-fade>
+            <span className="label-line" /> Cum lucrăm
+          </p>
+          <h2 className="display" data-split>
+            Trei pași. <em>Zero surprize.</em>
+          </h2>
+        </div>
+        <div className="process-grid">
+          <ImgSlot name="atelier" className="process-img" />
+          <ol className="steps" data-stagger>
+            {steps.map((s) => (
+              <li key={s.n}>
+                <span className="step-n">{s.n}</span>
+                <div>
+                  <h3>{s.t}</h3>
+                  <p>{s.d}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Reveal>
 
-      <section className="steps"><div className="steps-title"><Reveal><p className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> TREI PAȘI. GATA.</p><h2>Tu suni. <em>Noi ne ocupăm.</em></h2></Reveal></div><div className="steps-grid"><Reveal><span>01</span><h3>Spui ce-a pățit</h3><p>Sună-ne. Două vorbe despre belea și-ți spunem dacă te putem prelua.</p></Reveal><Reveal delay={0.1}><span>02</span><h3>Ne uităm de aproape</h3><p>Verificăm, explicăm omenește și-ți spunem ce merită făcut.</p></Reveal><Reveal delay={0.2}><span>03</span><h3>Pleci pe roți</h3><p>Facem lucrarea confirmată și te întorci la treaba ta.</p></Reveal></div></section>
+      {/* Location: we don't travel, you come to us */}
+      <Reveal className="location" id="contact" data-palette="carbon">
+        <div className="container location-grid">
+          <div className="location-copy">
+            <p className="label" data-fade>
+              <span className="label-line" /> Unde ne găsești
+            </p>
+            <h2 className="display" data-split>
+              Vii la noi. <em>În Clinceni.</em>
+            </h2>
+            <p className="location-text" data-fade data-delay="0.1">
+              Lucrăm doar în atelier, unde avem echipamentele. Ne găsești la câteva minute de Bragadiru, Cornetu și Domnești, ușor de ajuns din sudul Bucureștiului.
+            </p>
+            <dl className="info" data-stagger>
+              <div>
+                <dt>Adresă</dt>
+                <dd>
+                  {BUSINESS.street}, {BUSINESS.locality}, {BUSINESS.region}
+                </dd>
+              </div>
+              <div>
+                <dt>Program</dt>
+                <dd>
+                  {BUSINESS.hours.map((h) => (
+                    <span key={h.days}>
+                      {h.days} <b>{h.time}</b>
+                    </span>
+                  ))}
+                </dd>
+              </div>
+              <div>
+                <dt>Telefon</dt>
+                <dd>
+                  <a href={telLink}>{BUSINESS.phone}</a>
+                </dd>
+              </div>
+            </dl>
+            <a className="btn btn-outline" href={BUSINESS.mapsUrl} target="_blank" rel="noopener" data-fade>
+              <PinIcon /> Deschide în Google Maps <ArrowUpRight />
+            </a>
+          </div>
+          <ImgSlot name="location" className="location-img" />
+        </div>
+      </Reveal>
 
-      <section className="coverage-section" id="zona"><Reveal className="coverage-copy"><p className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> DIN CLINCENI, PE O RAZĂ DE PÂNĂ LA 60 KM</p><h2>De prin zonă?<br /><em>Te-ajutăm noi.</em></h2><p>Service Auto Rapid este în Clinceni, lângă București. Deservim Clinceni, localitățile din Ilfov, București și zona din jur — până la 60 km, în funcție de lucrare și disponibilitate.</p><p className="coverage-honesty">Nu ghicim dacă putem ajunge la tine. Sună-ne, spune-ne unde ești și confirmăm înainte.</p><a className="button button-dark" href={`tel:${BUSINESS.phoneLink}`}><Phone aria-hidden="true" size={17} /> Sună pentru zona ta <ArrowRight aria-hidden="true" size={17} /></a></Reveal><Reveal className="coverage-visual" delay={0.15}><div className="range-orbit range-orbit-outer" /><div className="range-orbit range-orbit-middle" /><div className="range-orbit range-orbit-inner" /><div className="range-center"><MapPin aria-hidden="true" size={26} /><b>CLINCENI</b><span>BAZA NOASTRĂ</span></div><div className="range-tag range-tag-north">ILFOV</div><div className="range-tag range-tag-east">BUCUREȘTI</div><div className="range-tag range-tag-south">PÂNĂ LA 60 KM</div></Reveal></section>
+      {/* Final CTA */}
+      <Reveal className="cta" data-palette="signal">
+        <div className="container">
+          <p className="label" data-fade>
+            <span className="label-line" /> Programări
+          </p>
+          <h2 className="cta-title" data-fill>
+            Sună. Sau scrie-ne pe WhatsApp.
+          </h2>
+          <div className="cta-actions" data-fade data-delay="0.1">
+            <a className="btn btn-dark" href={telLink}>
+              <PhoneIcon /> {BUSINESS.phone}
+            </a>
+            <a className="btn btn-outline-dark" href={whatsappLink()} target="_blank" rel="noopener">
+              <WhatsAppIcon /> Scrie pe WhatsApp <ArrowRight />
+            </a>
+          </div>
+        </div>
+      </Reveal>
 
-      <section className="contact-band" id="contact"><Reveal><p className="eyebrow"><span className="eyebrow-line" /> AI O BELEA CU MAȘINA?</p><h2>Nu sta ca<br /><em>bolovanul.</em></h2></Reveal><Reveal className="contact-action" delay={0.16}><p>Sună la Service Auto Rapid. Îți răspundem omenește și vedem cum îți găsim loc.</p><a className="button button-orange" href={`tel:${BUSINESS.phoneLink}`}><Phone aria-hidden="true" size={17} /> +40 750 207 089</a><span><MapPin aria-hidden="true" size={14} /> Clinceni, Ilfov · București și zonă până la 60 km</span></Reveal><div className="contact-decoration" aria-hidden="true">RAPID<br />SERVICE</div></section>
       <SiteFooter />
       <MobileCall />
     </main>

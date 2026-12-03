@@ -1,61 +1,157 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeft, ArrowRight, Check, MapPin, Phone } from 'lucide-react'
-import { Reveal, WordReveal } from '@/components/motion-reveal'
-import { BUSINESS, MobileCall, SiteFooter, SiteHeader } from '@/components/site-chrome'
-import { services } from '../content'
+import { Reveal } from '@/components/motion/reveal'
+import { MobileCall, SiteFooter, SiteHeader } from '@/components/site/chrome'
+import { ArrowLeft, ArrowRight, ArrowUpRight, CheckIcon, PhoneIcon, WhatsAppIcon } from '@/components/site/icons'
+import { ImgSlot } from '@/components/site/img-slot'
+import { RarSeal } from '@/components/site/rar-seal'
+import { getService, services } from '@/content/services'
+import { BUSINESS, telLink, whatsappLink } from '@/lib/site'
 
 export function generateStaticParams() {
-  return services.map((service) => ({ slug: service.slug }))
+  return services.map((s) => ({ slug: s.slug }))
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const service = services.find((item) => item.slug === slug)
-  if (!service) return {}
-  return { title: service.title, description: service.metaDescription, keywords: service.keywords, openGraph: { title: `${service.title} | Service Auto Rapid`, description: service.metaDescription, locale: 'ro_RO', type: 'website' } }
+  const s = getService(slug)
+  if (!s) return {}
+  return {
+    title: s.title,
+    description: s.metaDescription,
+    keywords: s.keywords,
+    openGraph: { title: `${s.title} | Service Auto Rapid`, description: s.metaDescription, locale: 'ro_RO', type: 'website' },
+  }
 }
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const service = services.find((item) => item.slug === slug)
-  if (!service) notFound()
+  const s = getService(slug)
+  if (!s) notFound()
 
-  const serviceSchema = {
+  const index = services.findIndex((x) => x.slug === slug)
+  const next = services[(index + 1) % services.length]
+  const waMsg = `Bună ziua! Aș dori o programare pentru: ${s.name}.`
+
+  const schema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: service.title,
-    serviceType: service.title,
-    description: service.metaDescription,
-    provider: { '@type': 'AutoRepair', name: BUSINESS.name, telephone: BUSINESS.phone, address: { '@type': 'PostalAddress', addressLocality: 'Clinceni', addressRegion: 'Ilfov', addressCountry: 'RO' } },
-    areaServed: [{ '@type': 'Place', name: 'Clinceni, Ilfov, România' }, { '@type': 'AdministrativeArea', name: 'București și zona metropolitană' }, { '@type': 'Place', name: 'Zona din jurul Clinceni, până la 60 km; confirmă disponibilitatea telefonic' }],
+    name: s.title,
+    serviceType: s.name,
+    description: s.metaDescription,
+    provider: {
+      '@type': 'AutoRepair',
+      name: BUSINESS.name,
+      telephone: BUSINESS.phone,
+      address: { '@type': 'PostalAddress', addressLocality: BUSINESS.locality, addressRegion: BUSINESS.region, addressCountry: 'RO' },
+    },
+    areaServed: ['Clinceni', 'Bragadiru', 'Cornetu', 'Domnești', 'Ilfov', 'București'],
   }
 
   return (
-    <main className="site-shell service-page">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
+    <main id="continut">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <SiteHeader />
-      <section className="service-hero">
-        <div className="service-hero-inner">
-          <Link href="/#servicii" className="back-link"><ArrowLeft aria-hidden="true" size={15} /> Toate serviciile</Link>
-          <Reveal><p className="eyebrow"><span className="eyebrow-line" /> SERVICE AUTO RAPID · CLINCENI, ILFOV</p></Reveal>
-          <WordReveal text={service.h1} className="service-page-title" />
-          <Reveal delay={0.22}><p className="service-hero-lede">{service.intro}</p></Reveal>
-          <Reveal delay={0.34}><a className="button button-orange" href={`tel:${BUSINESS.phoneLink}`}><Phone aria-hidden="true" size={17} /> Sună: {BUSINESS.phone}</a><p className="service-assurance"><Check aria-hidden="true" size={15} /> Lucrări punctuale · confirmă disponibilitatea înainte</p></Reveal>
+
+      <Reveal className="svc-hero" data-palette="carbon">
+        <div className="container">
+          <Link href="/#servicii" className="back-link" data-fade="load">
+            <ArrowLeft /> Toate serviciile
+          </Link>
+          <p className="label" data-fade="load" data-delay="0.1">
+            <span className="label-line" /> {String(index + 1).padStart(2, '0')} · Service autorizat R.A.R.
+          </p>
+          <h1 className="svc-title" data-split="load" data-delay="0.15">
+            {s.h1}
+          </h1>
+          <div className="svc-hero-bottom">
+            <p className="svc-intro" data-fade="load" data-delay="0.45">
+              {s.intro}
+            </p>
+            <div className="hero-actions" data-fade="load" data-delay="0.55">
+              <a className="btn btn-signal" href={telLink}>
+                <PhoneIcon /> {BUSINESS.phone}
+              </a>
+              <a className="btn btn-glass" href={whatsappLink(waMsg)} target="_blank" rel="noopener">
+                <WhatsAppIcon /> WhatsApp
+              </a>
+            </div>
+          </div>
         </div>
-      </section>
+      </Reveal>
 
-      <section className="service-detail"><article>
-        <Reveal><p className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> SERVICE AUTO ÎN CLINCENI, ILFOV</p><h2>{service.heading}</h2></Reveal>
-        {service.paragraphs.map((paragraph, index) => <Reveal key={paragraph} delay={index * 0.08}><p>{paragraph}</p></Reveal>)}
-        <Reveal><h2 className="detail-subhead">Când e vremea să ne suni?</h2><ul className="detail-list">{service.signs.map((sign) => <li key={sign}><Check aria-hidden="true" size={17} />{sign}</li>)}</ul></Reveal>
-        <Reveal className="detail-cta"><strong>Ai observat ceva la mașină?</strong><span>Sună-ne. Îți spunem pe șleau dacă te putem ajuta.</span><a href={`tel:${BUSINESS.phoneLink}`}>{BUSINESS.phone} <ArrowRight aria-hidden="true" size={16} /></a></Reveal>
-      </article><Reveal className="service-aside"><div className="aside-label">DIN CLINCENI. PE ROȚI.</div><h3>Tu suni.<br />Găsim loc.</h3><p>Atelier în Clinceni, lângă București. Servim Clinceni, Ilfov, București și zona din jur, până la 60 km — după lucrare și disponibilitate.</p><ul><li><Check aria-hidden="true" size={15} /> Vorbești direct cu noi</li><li><Check aria-hidden="true" size={15} /> Confirmăm înainte să pornești</li><li><Check aria-hidden="true" size={15} /> Fără povești și lucrări pe nevăzute</li></ul><a className="button button-orange" href={`tel:${BUSINESS.phoneLink}`}><Phone aria-hidden="true" size={16} /> Sună-ne</a></Reveal></section>
+      <Reveal className="svc-body container" data-palette="bone">
+        <div className="svc-media">
+          <ImgSlot name={s.image} priority />
+        </div>
+        <article className="svc-article">
+          <h2 className="display display-sm" data-split>
+            {s.heading}
+          </h2>
+          {s.paragraphs.map((p, i) => (
+            <p key={i} className="svc-p" data-fade data-delay={String(i * 0.08)}>
+              {p}
+            </p>
+          ))}
 
-      <section className="local-seo-band"><Reveal><MapPin aria-hidden="true" size={20} /><p className="eyebrow dark-eyebrow">SERVICE AUTO RAPID · ZONĂ LOCALĂ</p><h2>Clinceni, Ilfov.<br /><em>Și zona de lângă București.</em></h2><p>Service auto și vulcanizare în Clinceni. Pentru solicitări din București și localități aflate până la 60 km, sună înainte: confirmăm dacă putem prelua lucrarea și când.</p><a className="button button-dark" href={`tel:${BUSINESS.phoneLink}`}>Verifică disponibilitatea <ArrowRight aria-hidden="true" size={17} /></a></Reveal></section>
+          <h3 className="svc-sub" data-fade>
+            Ce include
+          </h3>
+          <ul className="checks checks-grid" data-stagger>
+            {s.includes.map((x) => (
+              <li key={x}>
+                <CheckIcon /> {x}
+              </li>
+            ))}
+          </ul>
 
-      <section className="related-services"><Reveal><p className="eyebrow dark-eyebrow"><span className="eyebrow-line" /> ALTE TREBURI DE ROȚI</p><h2>Mai ai o <em>belea?</em></h2></Reveal><div className="related-grid">{services.filter((item) => item.slug !== slug).slice(0, 3).map((item, index) => <Reveal key={item.slug} delay={index * 0.07}><Link href={`/servicii/${item.slug}`}><span>{item.title}</span><ArrowRight aria-hidden="true" size={17} /></Link></Reveal>)}</div></section>
+          <h3 className="svc-sub" data-fade>
+            Când e momentul să vii
+          </h3>
+          <ol className="signs" data-stagger>
+            {s.signs.map((x, i) => (
+              <li key={x}>
+                <span>{String(i + 1).padStart(2, '0')}</span>
+                {x}
+              </li>
+            ))}
+          </ol>
+        </article>
+      </Reveal>
+
+      <Reveal className="svc-rar" data-palette="carbon">
+        <div className="container svc-rar-inner">
+          <RarSeal />
+          <p className="svc-rar-text" data-fill>
+            Lucrare făcută într-un service <span className="accent">autorizat R.A.R.</span> din Clinceni. Îți spunem prețul înainte și lucrăm doar după ce confirmi.
+          </p>
+        </div>
+      </Reveal>
+
+      <Reveal as="section" className="next-svc" data-palette="bone">
+        <Link className="container next-svc-link" href={`/servicii/${next.slug}`}>
+          <span className="label">
+            <span className="label-line" /> Următorul serviciu
+          </span>
+          <span className="next-svc-name" data-split>
+            {next.name}
+          </span>
+          <span className="next-svc-go">
+            <ArrowUpRight />
+          </span>
+        </Link>
+        <div className="container other-svcs" data-stagger>
+          {services
+            .filter((x) => x.slug !== slug && x.slug !== next.slug)
+            .map((x) => (
+              <Link key={x.slug} href={`/servicii/${x.slug}`}>
+                {x.name} <ArrowRight />
+              </Link>
+            ))}
+        </div>
+      </Reveal>
+
       <SiteFooter />
       <MobileCall />
     </main>
