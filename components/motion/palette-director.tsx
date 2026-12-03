@@ -11,6 +11,7 @@ const apply = (key: PaletteKey, instant = false) => {
   if (key === current && !instant) return
   current = key
   const root = document.documentElement
+  root.dataset.palette = key
   const vars = paletteVars(key)
   if (instant || prefersReducedMotion()) {
     gsap.killTweensOf(root)

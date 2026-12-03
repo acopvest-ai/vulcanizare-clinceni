@@ -6,15 +6,12 @@ import { ArrowUpRight, PhoneIcon, WhatsAppIcon } from './icons'
 export function Brand() {
   return (
     <Link className="brand" href="/" aria-label="Wheels Auto Service, pagina principală">
-      <span className="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 40 40">
-          <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" strokeWidth="3" />
-          <circle cx="20" cy="20" r="7" fill="none" stroke="currentColor" strokeWidth="3" />
-          <path d="M20 3v10M20 27v10M3 20h10M27 20h10" stroke="currentColor" strokeWidth="3" />
-        </svg>
+      {/* Two artwork variants: outlines tuned for dark vs light page palettes; CSS shows one. */}
+      <span className="brand-logo" aria-hidden="true">
+        <img className="brand-logo-dark" src="/brand/was-logo-dark.svg" alt="" width={1140} height={520} />
+        <img className="brand-logo-light" src="/brand/was-logo-light.svg" alt="" width={1140} height={520} />
       </span>
       <span className="brand-text">
-        <b>Wheels Auto Service</b>
         <small>Clinceni · Autorizat R.A.R.</small>
       </span>
     </Link>
