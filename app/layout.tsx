@@ -24,12 +24,12 @@ const serif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Service Auto Rapid Clinceni | Service autorizat R.A.R.',
-    template: '%s | Service Auto Rapid',
+    default: 'Wheels Auto Service Clinceni | Service autorizat R.A.R.',
+    template: '%s | Wheels Auto Service',
   },
   description:
     'Service auto autorizat R.A.R. în Clinceni, Ilfov: vulcanizare, revizii cu schimb ulei și filtre, încărcare aer condiționat, mici reparații. Sună: +40 750 207 089.',
-  applicationName: 'Service Auto Rapid',
+  applicationName: 'Wheels Auto Service',
   formatDetection: { telephone: false },
   robots: { index: true, follow: true },
   icons: {

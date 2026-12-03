@@ -3,7 +3,7 @@
  * Values wrapped in [ ] are PLACEHOLDERS: replace them before going live.
  */
 export const BUSINESS = {
-  name: 'Service Auto Rapid',
+  name: 'Wheels Auto Service',
   short: 'SAR',
   phone: '+40 750 207 089',
   phoneLink: '+40750207089',
@@ -21,10 +21,10 @@ export const BUSINESS = {
     { days: 'Duminică', time: 'Închis' },
   ],
   // TODO: link Google Maps către atelier
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Service+Auto+Rapid+Clinceni',
+  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Wheels+Auto+Service+Clinceni',
 } as const
 
-export const DEFAULT_WA_MESSAGE = 'Bună ziua! Aș vrea să programez mașina la Service Auto Rapid Clinceni.'
+export const DEFAULT_WA_MESSAGE = 'Bună ziua! Aș vrea să programez mașina la Wheels Auto Service Clinceni.'
 
 export const whatsappLink = (message: string = DEFAULT_WA_MESSAGE) =>
   `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`

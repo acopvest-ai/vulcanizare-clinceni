@@ -13,7 +13,7 @@ import { services } from '@/content/services'
 import { BUSINESS, telLink, whatsappLink } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Service Auto Rapid Clinceni | Service autorizat R.A.R. · Vulcanizare, Revizii, A/C' },
+  title: { absolute: 'Wheels Auto Service Clinceni | Service autorizat R.A.R. · Vulcanizare, Revizii, A/C' },
   description:
     'Service auto autorizat R.A.R. în Clinceni, Ilfov: vulcanizare, schimb anvelope, echilibrare, revizii cu schimb ulei și filtre, încărcare aer condiționat. Sună: +40 750 207 089.',
   keywords: [
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     'service auto Bragadiru',
   ],
   openGraph: {
-    title: 'Service Auto Rapid · Clinceni. Service autorizat R.A.R.',
+    title: 'Wheels Auto Service · Clinceni. Service autorizat R.A.R.',
     description: 'Vulcanizare, revizii, schimb ulei și filtre, încărcare A/C. Atelier autorizat R.A.R. în Clinceni, lângă București.',
     locale: 'ro_RO',
     type: 'website',

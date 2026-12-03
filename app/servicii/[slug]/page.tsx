@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: s.title,
     description: s.metaDescription,
     keywords: s.keywords,
-    openGraph: { title: `${s.title} | Service Auto Rapid`, description: s.metaDescription, locale: 'ro_RO', type: 'website' },
+    openGraph: { title: `${s.title} | Wheels Auto Service`, description: s.metaDescription, locale: 'ro_RO', type: 'website' },
   }
 }
 

@@ -14,13 +14,13 @@ const slot = (id: string, alt: string, ratio: string, hint: string): ImageSlot =
 })
 
 export const images = {
-  hero: { id: 'hero', src: '/garage-hero.png', alt: 'Mecanic montând o anvelopă pe mașina de demontat la Service Auto Rapid Clinceni', ratio: '928/1152', hint: 'Hero' },
-  heroWide: slot('hero-wide', 'Atelierul Service Auto Rapid din Clinceni, seara, cu mașina pe elevator', '16/9', 'Hero desktop, atelier larg'),
-  atelier: slot('atelier', 'Interiorul atelierului Service Auto Rapid, curat și organizat', '4/5', 'Atelier, detaliu ordonat'),
+  hero: { id: 'hero', src: '/garage-hero.png', alt: 'Mecanic montând o anvelopă pe mașina de demontat la Wheels Auto Service Clinceni', ratio: '928/1152', hint: 'Hero' },
+  heroWide: slot('hero-wide', 'Atelierul Wheels Auto Service din Clinceni, seara, cu mașina pe elevator', '16/9', 'Hero desktop, atelier larg'),
+  atelier: slot('atelier', 'Interiorul atelierului Wheels Auto Service, curat și organizat', '4/5', 'Atelier, detaliu ordonat'),
   rar: slot('rar', 'Mecanic verificând o mașină pe elevator în service-ul autorizat R.A.R.', '4/5', 'Autorizat R.A.R.'),
-  location: slot('fatada', 'Fațada service-ului Service Auto Rapid din Clinceni, Ilfov', '16/10', 'Fațadă / intrare atelier'),
+  location: slot('fatada', 'Fațada service-ului Wheels Auto Service din Clinceni, Ilfov', '16/10', 'Fațadă / intrare atelier'),
   vulcanizare: slot('vulcanizare', 'Reparație de anvelopă la vulcanizare, Clinceni', '4/5', 'Vulcanizare'),
-  'schimb-anvelope': slot('schimb-anvelope', 'Montaj anvelope pe jantă la Service Auto Rapid', '4/5', 'Schimb anvelope'),
+  'schimb-anvelope': slot('schimb-anvelope', 'Montaj anvelope pe jantă la Wheels Auto Service', '4/5', 'Schimb anvelope'),
   'echilibrare-roti': slot('echilibrare-roti', 'Roată pe mașina de echilibrat', '4/5', 'Echilibrare'),
   'centrare-roti': slot('centrare-roti', 'Verificarea alinierii roților', '4/5', 'Centrare'),
   'revizii-schimb-ulei-filtre': slot('revizii-ulei-filtre', 'Schimb de ulei de motor și filtre la revizie', '4/5', 'Revizie ulei + filtre'),

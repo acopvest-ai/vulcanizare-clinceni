@@ -1,4 +1,4 @@
-# Imagini AI · Service Auto Rapid Clinceni
+# Imagini AI · Wheels Auto Service Clinceni
 
 Cum funcționează: generezi imaginea, o salvezi ca **JPG** exact la calea din tabel, iar site-ul o afișează automat la următorul build sau refresh în dev. Până atunci apare un placeholder cu id-ul imaginii.
 

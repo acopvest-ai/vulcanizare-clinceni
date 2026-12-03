@@ -5,7 +5,7 @@ import { ArrowUpRight, PhoneIcon, WhatsAppIcon } from './icons'
 
 export function Brand() {
   return (
-    <Link className="brand" href="/" aria-label="Service Auto Rapid, pagina principală">
+    <Link className="brand" href="/" aria-label="Wheels Auto Service, pagina principală">
       <span className="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 40 40">
           <circle cx="20" cy="20" r="17" fill="none" stroke="currentColor" strokeWidth="3" />
@@ -14,7 +14,7 @@ export function Brand() {
         </svg>
       </span>
       <span className="brand-text">
-        <b>Service Auto Rapid</b>
+        <b>Wheels Auto Service</b>
         <small>Clinceni · Autorizat R.A.R.</small>
       </span>
     </Link>
@@ -91,7 +91,7 @@ export function SiteFooter() {
         </div>
       </div>
       <p className="footer-giant" aria-hidden="true">
-        RAPID
+        WHEELS
       </p>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} {BUSINESS.name}</span>
