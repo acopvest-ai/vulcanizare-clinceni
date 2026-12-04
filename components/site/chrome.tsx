@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { BUSINESS, telLink, whatsappLink } from '@/lib/site'
+import { addressLine, BUSINESS, telLink, whatsappLink } from '@/lib/site'
 import { services } from '@/content/services'
 import { ArrowUpRight, PhoneIcon, WhatsAppIcon } from './icons'
 import { MobileMenu } from './mobile-menu'
@@ -59,9 +59,8 @@ export function SiteFooter() {
           <div>
             <p className="label">Atelier</p>
             <ul>
-              <li>{BUSINESS.street}</li>
               <li>
-                {BUSINESS.locality}, {BUSINESS.region}
+                {addressLine}, {BUSINESS.region}
               </li>
               <li>Autorizație R.A.R. {BUSINESS.rarNumber}</li>
               {BUSINESS.hours.map((h) => (

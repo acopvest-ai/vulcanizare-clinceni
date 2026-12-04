@@ -14,6 +14,8 @@ export type Service = {
   paragraphs: string[]
   includes: string[]
   signs: string[]
+  /** Second workshop photo, stacked under the main image. */
+  extraImage?: ImageKey
 }
 
 export const services: Service[] = [
@@ -29,7 +31,7 @@ export const services: Service[] = [
     intro: 'Pană, cui în anvelopă sau o roată care pierde aer peste noapte. Aduci mașina, căutăm cauza și reparăm doar când anvelopa permite o reparație sigură.',
     heading: 'Reparăm ce se poate repara. Restul îți spunem pe față.',
     paragraphs: [
-      'Verificăm anvelopa pe interior și exterior, găsim locul exact pe unde pierde aer și îți spunem dacă reparația e sigură. Nu peticim o anvelopă care trebuie schimbată.',
+      'Verificăm anvelopa pe interior și exterior, găsim locul exact pe unde pierde aer și îți spunem dacă reparația e sigură. Nu peticim o anvelopă care trebuie schimbată. Pentru reparație, anvelopa coboară de pe jantă pe mașina Corghi din atelier, ca să vedem interiorul, nu doar gaura de afară.',
       'Atelierul este în Clinceni, Ilfov. Vin la noi șoferi din Clinceni, Bragadiru, Cornetu, Domnești și din sudul Bucureștiului. Sună înainte și îți spunem când te putem primi.',
     ],
     includes: ['Identificare pierdere de aer', 'Reparație pană (când e sigur)', 'Verificare jantă și valvă', 'Umflare la presiunea corectă'],
@@ -47,10 +49,11 @@ export const services: Service[] = [
     intro: 'Vară, iarnă sau set nou. Montăm atent pe jantă, fără zgârieturi, și îți spunem sincer dacă vreun cauciuc și-a terminat treaba.',
     heading: 'Schimbul de sezon, făcut fără grabă proastă.',
     paragraphs: [
-      'La fiecare schimb verificăm profilul, vârsta anvelopei și eventualele deformări. Dacă vedem ceva, îți arătăm direct pe roată.',
-      'În perioadele aglomerate de sezon, sună sau scrie pe WhatsApp înainte. Îți găsim o oră și nu stai la coadă.',
+      'La fiecare schimb verificăm profilul, vârsta anvelopei și eventualele deformări. Dacă vedem ceva, îți arătăm direct pe roată. Montajul se face pe un Corghi 321: janta stă pe platou.',
+      'În perioadele aglomerate de sezon, sună sau scrie pe WhatsApp înainte. Îți găsim o oră și nu stai la coadă. Dacă janta e lovită, o îndreptăm pe mașina de jante înainte de montaj: o jantă strâmbă nu ține presiunea și nu se echilibrează.',
     ],
-    includes: ['Demontare și montare pe jantă', 'Verificare profil și uzură', 'Echilibrare după montaj', 'Presiune reglată corect'],
+    includes: ['Demontare și montare pe jantă', 'Verificare profil și uzură', 'Îndreptat jantă lovită, înainte de montaj', 'Echilibrare după montaj', 'Presiune reglată corect'],
+    extraImage: 'indreptat-jante',
     signs: ['Vine sezonul rece sau cel cald.', 'Ai cumpărat anvelope noi și cauți montaj.', 'Pleci la drum lung și vrei roțile verificate.'],
   },
   {
@@ -65,7 +68,7 @@ export const services: Service[] = [
     intro: 'Dacă volanul tremură la anumite viteze, roțile sunt de obicei dezechilibrate. Le punem pe mașina de echilibrat și corectăm cu greutăți.',
     heading: 'Drum drept, volan liniștit.',
     paragraphs: [
-      'O roată dezechilibrată obosește suspensia și uzează anvelopa inegal. Echilibrarea durează puțin și se simte imediat la volan.',
+      'O roată dezechilibrată obosește suspensia și uzează anvelopa inegal. Echilibrarea durează puțin și se simte imediat la volan. Roata se învârte pe mașina din atelier, computerul arată unde lipsește greutatea, punem greutățile și o verificăm încă o dată.',
       'Recomandăm echilibrarea la fiecare montaj de anvelope și ori de câte ori simți vibrații noi.',
     ],
     includes: ['Echilibrare pe mașină dedicată', 'Greutăți adezive sau cu clips', 'Verificare jantă', 'Test la final'],
@@ -101,7 +104,7 @@ export const services: Service[] = [
     intro: 'A/C-ul suflă cald sau răcește slab? Verificăm instalația, apoi o încărcăm sau o completăm cu agent frigorific la cantitatea corectă.',
     heading: 'Rece din nou, fără să ghicim cantitatea.',
     paragraphs: [
-      'Încărcăm instalația cu stație dedicată. Golim, facem vid și reîncărcăm cu cantitatea indicată de producător, nu „după ureche”.',
+      'Încărcăm instalația pe stația CTR Kheos Plus din atelier. Recuperează agentul vechi, face vid și reîncarcă cantitatea de pe eticheta mașinii, nu „după ureche”.',
       'Dacă instalația pierde agent frigorific, îți spunem. O încărcare peste o scurgere ține puțin, iar noi nu-ți vindem soluții de-o săptămână.',
     ],
     includes: ['Verificare presiune instalație', 'Recuperare și vidare', 'Încărcare la cantitatea corectă', 'Completare agent frigorific', 'Test temperatură la guri'],

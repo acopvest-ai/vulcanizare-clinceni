@@ -5,7 +5,8 @@ import { images, type ImageKey } from '@/content/images'
 
 const exists = (src: string) => {
   try {
-    return fs.existsSync(path.join(process.cwd(), 'public', src))
+    // Strip the leading slash. On Linux, path.join treats "/file" as absolute and drops `public`.
+    return fs.existsSync(path.join(process.cwd(), 'public', src.replace(/^[/\\]+/, '')))
   } catch {
     return false
   }
@@ -36,7 +37,15 @@ export function ImgSlot({
       <div className="img-slot-inner" data-reveal-inner data-parallax>
         <div className="img-slot-drift" data-parallax-inner>
           {ready ? (
-            <Image src={img.src} alt={img.alt} fill sizes={sizes} priority={priority} className="img-slot-img" />
+            <Image
+              src={img.src}
+              alt={img.alt}
+              fill
+              sizes={sizes}
+              priority={priority}
+              className="img-slot-img"
+              style={img.objectPosition ? { objectPosition: img.objectPosition } : undefined}
+            />
           ) : (
             <div className="img-placeholder" role="img" aria-label={img.alt}>
               <span className="img-placeholder-id">IMG · {img.id}</span>

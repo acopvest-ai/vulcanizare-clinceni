@@ -8,9 +8,9 @@ import { MobileCall, SiteFooter, SiteHeader } from '@/components/site/chrome'
 import { ArrowRight, ArrowUpRight, CheckIcon, PhoneIcon, PinIcon, WhatsAppIcon } from '@/components/site/icons'
 import { ImgSlot } from '@/components/site/img-slot'
 import { RarSeal } from '@/components/site/rar-seal'
-import { images } from '@/content/images'
+import { images, type ImageKey } from '@/content/images'
 import { services } from '@/content/services'
-import { BUSINESS, telLink, whatsappLink } from '@/lib/site'
+import { addressLine, BUSINESS, postalAddress, telLink, whatsappLink } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: { absolute: 'Wheels Auto Service Clinceni | Service autorizat R.A.R. · Vulcanizare, Revizii, A/C' },
@@ -40,7 +40,7 @@ const schema = {
   '@type': 'AutoRepair',
   name: BUSINESS.name,
   telephone: BUSINESS.phone,
-  address: { '@type': 'PostalAddress', addressLocality: BUSINESS.locality, addressRegion: BUSINESS.region, addressCountry: 'RO' },
+  address: postalAddress,
   areaServed: ['Clinceni', 'Bragadiru', 'Cornetu', 'Domnești', 'Ilfov', 'București'],
   knowsLanguage: 'ro',
   hasOfferCatalog: {
@@ -56,6 +56,14 @@ const steps = [
   { n: '01', t: 'Suni sau scrii', d: 'Spui ce are mașina. Îți spunem pe loc dacă și când te putem primi.' },
   { n: '02', t: 'Verificăm', d: 'Ne uităm, îți explicăm ce am găsit și îți spunem prețul înainte.' },
   { n: '03', t: 'Confirmi, lucrăm', d: 'Facem doar ce ai aprobat. Pleci cu mașina și cu explicațiile.' },
+]
+
+/** Real machines from the workshop. Each card links to the service that uses it. */
+const machines: { image: ImageKey; name: string; line: string; href: string }[] = [
+  { image: 'schimb-anvelope', name: 'Corghi 321', line: 'Montaj și demontaj, janta pe platou.', href: '/servicii/schimb-anvelope' },
+  { image: 'echilibrare-roti', name: 'Mașină de echilibrat', line: 'Computerul arată unde lipsește greutatea.', href: '/servicii/echilibrare-roti' },
+  { image: 'aer-conditionat', name: 'CTR Kheos Plus', line: 'Vid și încărcare la cantitatea de pe mașină.', href: '/servicii/aer-conditionat' },
+  { image: 'indreptat-jante', name: 'Îndreptat jante', line: 'Janta lovită se îndreaptă înainte de montaj.', href: '/servicii/schimb-anvelope' },
 ]
 
 export default function Home() {
@@ -115,6 +123,34 @@ export default function Home() {
             </li>
           ))}
         </ol>
+      </Reveal>
+
+      {/* Workshop machines: the proof behind the service list */}
+      <Reveal className="utilaje container" id="utilaje" data-palette="bone">
+        <div className="section-head">
+          <p className="label" data-fade>
+            <span className="label-line" /> Utilaje
+          </p>
+          <h2 className="display" data-split>
+            Utilajele <em>din atelier.</em>
+          </h2>
+          <p className="section-lede" data-fade data-delay="0.15">
+            Montajul, echilibrarea, freonul și jantele se fac pe mașinile astea, în Clinceni. Nu improvizăm pe jos.
+          </p>
+        </div>
+        <ul className="utilaje-grid" data-stagger>
+          {machines.map((m) => (
+            <li key={m.image}>
+              <Link className="machine-card" href={m.href}>
+                <ImgSlot name={m.image} sizes="(min-width: 1100px) 22vw, (min-width: 640px) 45vw, 100vw" />
+                <span className="machine-copy">
+                  <span className="machine-name">{m.name}</span>
+                  <span className="machine-line">{m.line}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </Reveal>
 
       {/* RAR */}
@@ -189,13 +225,13 @@ export default function Home() {
               Vii la noi. <em>În Clinceni.</em>
             </h2>
             <p className="location-text" data-fade data-delay="0.1">
-              Lucrăm doar în atelier, unde avem echipamentele. Ne găsești la câteva minute de Bragadiru, Cornetu și Domnești, ușor de ajuns din sudul Bucureștiului.
+              Lucrăm doar în atelier, unde stau utilajele. În poză e fațada de la stradă, în Clinceni, la câteva minute de Bragadiru, Cornetu și Domnești.
             </p>
             <dl className="info" data-stagger>
               <div>
                 <dt>Adresă</dt>
                 <dd>
-                  {BUSINESS.street}, {BUSINESS.locality}, {BUSINESS.region}
+                  {addressLine}, {BUSINESS.region}
                 </dd>
               </div>
               <div>

@@ -10,8 +10,9 @@ export const BUSINESS = {
   whatsapp: '40750207089',
   locality: 'Clinceni',
   region: 'Ilfov',
-  // TODO: completează adresa exactă (stradă, număr)
-  street: '[Strada și numărul]',
+  street: 'Șoseaua Clinceni 16a',
+  road: 'DJ401',
+  postalCode: '077060',
   // TODO: completează numărul autorizației R.A.R.
   rarNumber: '[nr. autorizație R.A.R.]',
   // TODO: completează programul real
@@ -20,9 +21,20 @@ export const BUSINESS = {
     { days: 'Sâmbătă', time: '[09:00 – 14:00]' },
     { days: 'Duminică', time: 'Închis' },
   ],
-  // TODO: link Google Maps către atelier
-  mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Wheels+Auto+Service+Clinceni',
+  mapsUrl: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Șoseaua Clinceni 16a, DJ401, 077060 Clinceni, Ilfov')}`,
 } as const
+
+/** Street, road, postal code and town, in the order used on the site. */
+export const addressLine = `${BUSINESS.street}, ${BUSINESS.road}, ${BUSINESS.postalCode} ${BUSINESS.locality}`
+
+export const postalAddress = {
+  '@type': 'PostalAddress' as const,
+  streetAddress: `${BUSINESS.street}, ${BUSINESS.road}`,
+  postalCode: BUSINESS.postalCode,
+  addressLocality: BUSINESS.locality,
+  addressRegion: BUSINESS.region,
+  addressCountry: 'RO',
+}
 
 export const DEFAULT_WA_MESSAGE = 'Bună ziua! Aș vrea să programez mașina la Wheels Auto Service Clinceni.'
 

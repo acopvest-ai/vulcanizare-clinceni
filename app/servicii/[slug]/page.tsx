@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, CheckIcon, PhoneIcon, WhatsAppIcon
 import { ImgSlot } from '@/components/site/img-slot'
 import { RarSeal } from '@/components/site/rar-seal'
 import { getService, services } from '@/content/services'
-import { BUSINESS, telLink, whatsappLink } from '@/lib/site'
+import { BUSINESS, postalAddress, telLink, whatsappLink } from '@/lib/site'
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }))
@@ -44,7 +44,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       '@type': 'AutoRepair',
       name: BUSINESS.name,
       telephone: BUSINESS.phone,
-      address: { '@type': 'PostalAddress', addressLocality: BUSINESS.locality, addressRegion: BUSINESS.region, addressCountry: 'RO' },
+      address: postalAddress,
     },
     areaServed: ['Clinceni', 'Bragadiru', 'Cornetu', 'Domnești', 'Ilfov', 'București'],
   }
@@ -84,6 +84,8 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
       <Reveal className="svc-body container" data-palette="bone">
         <div className="svc-media">
           <ImgSlot name={s.image} priority />
+          {/* Second machine, only where the service uses one (rim straightener on tire change). */}
+          {s.extraImage ? <ImgSlot name={s.extraImage} className="svc-media-extra" /> : null}
         </div>
         <article className="svc-article">
           <h2 className="display display-sm" data-split>
