@@ -62,7 +62,7 @@ export function Hero({ image }: { image: { src: string; alt: string } }) {
           <span className="hero-badge-dot" /> Service autorizat R.A.R. · Clinceni, Ilfov
         </p>
         <h1 id="hero-title" className="hero-title">
-          <span className="sr-only">Wheels Auto Service Clinceni: vulcanizare, revizii și aer condiționat, service autorizat R.A.R.</span>
+          <span className="sr-only">Wheels Auto Service Clinceni: vulcanizare, geometrie auto, revizii și aer condiționat, service autorizat R.A.R.</span>
           <span className="hero-line" data-hero-line aria-hidden="true">
             <span>Roți, revizii</span>
           </span>
@@ -75,7 +75,7 @@ export function Hero({ image }: { image: { src: string; alt: string } }) {
         </h1>
         <div className="hero-bottom">
           <p className="hero-lede" data-hero-fade>
-            Vulcanizare, schimb ulei și filtre, încărcare A/C și mici reparații. Într-un atelier autorizat de Registrul Auto Român, la marginea Bucureștiului.
+            Vulcanizare, geometrie roți, schimb ulei și filtre, încărcare A/C și mici reparații. Într-un atelier autorizat de Registrul Auto Român, la marginea Bucureștiului.
           </p>
           <div className="hero-actions" data-hero-fade>
             <a className="btn btn-signal" href={telLink}>

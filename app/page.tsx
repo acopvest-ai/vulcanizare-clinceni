@@ -13,13 +13,14 @@ import { services } from '@/content/services'
 import { addressLine, BUSINESS, postalAddress, telLink, whatsappLink } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Wheels Auto Service Clinceni | Service autorizat R.A.R. · Vulcanizare, Revizii, A/C' },
+  title: { absolute: 'Wheels Auto Service Clinceni | Service autorizat R.A.R. · Vulcanizare, Geometrie, Revizii, A/C' },
   description:
-    'Service auto autorizat R.A.R. în Clinceni, Ilfov: vulcanizare, schimb anvelope, echilibrare, revizii cu schimb ulei și filtre, încărcare aer condiționat. Sună: +40 750 207 089.',
+    'Service auto autorizat R.A.R. în Clinceni, Ilfov: vulcanizare, geometrie roți, schimb anvelope, echilibrare, revizii cu schimb ulei și filtre, încărcare aer condiționat. Sună: +40 750 207 089.',
   keywords: [
     'service auto Clinceni',
     'service autorizat RAR Clinceni',
     'vulcanizare Clinceni',
+    'geometrie auto Clinceni',
     'schimb ulei Clinceni',
     'încărcare freon Clinceni',
     'service auto Ilfov',
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
   ],
   openGraph: {
     title: 'Wheels Auto Service · Clinceni. Service autorizat R.A.R.',
-    description: 'Vulcanizare, revizii, schimb ulei și filtre, încărcare A/C. Atelier autorizat R.A.R. în Clinceni, lângă București.',
+    description: 'Vulcanizare, geometrie roți, revizii, schimb ulei și filtre, încărcare A/C. Atelier autorizat R.A.R. în Clinceni, lângă București.',
     locale: 'ro_RO',
     type: 'website',
   },
@@ -50,7 +51,7 @@ const schema = {
   },
 }
 
-const ticker = ['Vulcanizare', 'Revizii', 'Schimb ulei', 'Filtre', 'Aer condiționat', 'Echilibrare', 'Autorizat R.A.R.']
+const ticker = ['Vulcanizare', 'Geometrie', 'Revizii', 'Schimb ulei', 'Filtre', 'Aer condiționat', 'Echilibrare', 'Autorizat R.A.R.']
 
 const steps = [
   { n: '01', t: 'Suni sau scrii', d: 'Spui ce are mașina. Îți spunem pe loc dacă și când te putem primi.' },
@@ -91,7 +92,7 @@ export default function Home() {
           <span className="label-line" /> Atelierul
         </p>
         <p className="manifesto-text" data-fill>
-          Un atelier mic din Clinceni, <span className="accent">autorizat R.A.R.</span>, care face puține lucruri și le face bine. Roți, revizii, aer condiționat. Îți spunem ce am găsit <em>înainte</em> să punem mâna pe cheie.
+          Un atelier mic din Clinceni, <span className="accent">autorizat R.A.R.</span>, care face puține lucruri și le face bine. Roți, geometrie, revizii, aer condiționat. Îți spunem ce am găsit <em>înainte</em> să punem mâna pe cheie.
         </p>
       </Reveal>
 

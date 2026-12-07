@@ -75,6 +75,13 @@ export const images = {
     'Echilibrare',
     'center 58%',
   ),
+  /** Placeholder until a real alignment-stand photo is dropped at public/images/geometrie-auto.jpg. */
+  'geometrie-auto': slot(
+    'geometrie-auto',
+    'Stand de geometrie roți în atelierul Wheels Auto Service din Clinceni',
+    '4/5',
+    'Geometrie auto',
+  ),
   'revizii-schimb-ulei-filtre': slot('revizii-ulei-filtre', 'Schimb de ulei de motor și filtre la revizie', '4/5', 'Revizie ulei + filtre'),
   'aer-conditionat': photo(
     'aer-conditionat',

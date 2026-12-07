@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     template: '%s | Wheels Auto Service',
   },
   description:
-    'Service auto autorizat R.A.R. în Clinceni, Ilfov: vulcanizare, revizii cu schimb ulei și filtre, încărcare aer condiționat, mici reparații. Sună: +40 750 207 089.',
+    'Service auto autorizat R.A.R. în Clinceni, Ilfov: vulcanizare, geometrie roți, revizii cu schimb ulei și filtre, încărcare aer condiționat, mici reparații. Sună: +40 750 207 089.',
   applicationName: 'Wheels Auto Service',
   formatDetection: { telephone: false },
   robots: { index: true, follow: true },

@@ -75,6 +75,30 @@ export const services: Service[] = [
     signs: ['Volanul sau caroseria vibrează la 80–120 km/h.', 'Ai schimbat anvelopele de curând.', 'Vezi uzură neuniformă pe banda de rulare.'],
   },
   {
+    slug: 'geometrie-auto',
+    image: 'geometrie-auto',
+    name: 'Geometrie auto',
+    short: 'Mașina trage într-o parte sau anvelopele se uzează pe muchie? Măsurăm unghiurile și le reglăm.',
+    title: 'Geometrie auto Clinceni, Ilfov',
+    metaDescription:
+      'Geometrie roți în Clinceni, Ilfov, lângă București. Reglaj unghiuri când mașina trage într-o parte sau anvelopele se uzează inegal. Sună: +40 750 207 089.',
+    keywords: ['geometrie auto Clinceni', 'geometrie roți Ilfov', 'reglaj direcție Clinceni', 'geometrie roți lângă București'],
+    h1: 'Geometrie auto în Clinceni.',
+    intro:
+      'Dacă mașina trage într-o parte sau anvelopele se tocesc pe muchie, unghiurile roților nu mai sunt cele din fabrică. Le măsurăm și le reglăm.',
+    heading: 'Roți drepte, anvelope care țin cât trebuie.',
+    paragraphs: [
+      'Geometria nu e același lucru cu echilibrarea. Echilibrarea scoate vibrația din roată. Geometria pune roțile în unghiurile corecte, ca mașina să meargă drept și cauciucurile să se uzeze uniform.',
+      'După o groapă, o bordură sau o schimbare de piese la direcție, unghiurile se mută. Măsurăm, îți arătăm ce e în afara valorilor și reglăm doar ce se poate regla pe mașina ta. Dacă o piesă e uzată și nu ține reglajul, îți spunem înainte.',
+    ],
+    includes: ['Măsurare unghiuri', 'Reglaj convergență', 'Verificare după groapă sau bordură', 'Control uzură anvelope'],
+    signs: [
+      'Mașina trage stânga sau dreapta pe drum drept.',
+      'Volanul stă strâmb când mergi drept.',
+      'Anvelopele se uzează pe interior sau pe exterior.',
+    ],
+  },
+  {
     slug: 'revizii-schimb-ulei-filtre',
     image: 'revizii-schimb-ulei-filtre',
     name: 'Revizii · ulei și filtre',
