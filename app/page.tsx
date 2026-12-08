@@ -13,13 +13,15 @@ import { services } from '@/content/services'
 import { addressLine, BUSINESS, postalAddress, telLink, whatsappLink } from '@/lib/site'
 
 export const metadata: Metadata = {
-  title: { absolute: 'Wheels Auto Service Clinceni | Service autorizat R.A.R. · Vulcanizare, Geometrie, Revizii, A/C' },
+  title: { absolute: 'Wheels Auto Service Clinceni Bragadiru | Service autorizat R.A.R. · Vulcanizare, Geometrie, Revizii, A/C' },
   description:
-    'Service auto autorizat R.A.R. în Clinceni, Ilfov: vulcanizare, geometrie roți, schimb anvelope, echilibrare, revizii cu schimb ulei și filtre, încărcare aer condiționat. Sună: +40 750 207 089.',
+    'Service vulcanizare autorizat R.A.R. în Clinceni și Bragadiru, Ilfov: geometrie roți, schimb anvelope, echilibrare, revizii cu schimb ulei și filtre, încărcare aer condiționat. Sună: +40 750 207 089.',
   keywords: [
     'service auto Clinceni',
     'service autorizat RAR Clinceni',
     'vulcanizare Clinceni',
+    'vulcanizare Bragadiru',
+    'service vulcanizare Clinceni Bragadiru',
     'geometrie auto Clinceni',
     'schimb ulei Clinceni',
     'încărcare freon Clinceni',
@@ -27,8 +29,8 @@ export const metadata: Metadata = {
     'service auto Bragadiru',
   ],
   openGraph: {
-    title: 'Wheels Auto Service · Clinceni. Service autorizat R.A.R.',
-    description: 'Vulcanizare, geometrie roți, revizii, schimb ulei și filtre, încărcare A/C. Atelier autorizat R.A.R. în Clinceni, lângă București.',
+    title: 'Wheels Auto Service · Clinceni și Bragadiru. Service autorizat R.A.R.',
+    description: 'Service vulcanizare, geometrie roți, revizii, schimb ulei și filtre, încărcare A/C. Atelier autorizat R.A.R. pentru Clinceni și Bragadiru.',
     locale: 'ro_RO',
     type: 'website',
   },
@@ -92,7 +94,7 @@ export default function Home() {
           <span className="label-line" /> Atelierul
         </p>
         <p className="manifesto-text" data-fill>
-          Un atelier mic din Clinceni, <span className="accent">autorizat R.A.R.</span>, care face puține lucruri și le face bine. Roți, geometrie, revizii, aer condiționat. Îți spunem ce am găsit <em>înainte</em> să punem mâna pe cheie.
+          Un atelier mic pentru Clinceni și Bragadiru, <span className="accent">autorizat R.A.R.</span>, care face puține lucruri și le face bine. Roți, geometrie, revizii, aer condiționat. Îți spunem ce am găsit <em>înainte</em> să punem mâna pe cheie.
         </p>
       </Reveal>
 
@@ -223,10 +225,10 @@ export default function Home() {
               <span className="label-line" /> Unde ne găsești
             </p>
             <h2 className="display" data-split>
-              Vii la noi. <em>În Clinceni.</em>
+              Vii la noi. <em>Clinceni și Bragadiru.</em>
             </h2>
             <p className="location-text" data-fade data-delay="0.1">
-              Lucrăm doar în atelier, unde stau utilajele. În poză e fațada de la stradă, în Clinceni, la câteva minute de Bragadiru, Cornetu și Domnești.
+              Lucrăm doar în atelier, unde stau utilajele, pe Șoseaua Clinceni. Service vulcanizare pentru șoferii din Clinceni și Bragadiru. În poză e fațada de la stradă.
             </p>
             <dl className="info" data-stagger>
               <div>

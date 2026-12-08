@@ -24,11 +24,11 @@ const serif = Instrument_Serif({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Wheels Auto Service Clinceni | Service autorizat R.A.R.',
+    default: 'Wheels Auto Service Clinceni Bragadiru | Service autorizat R.A.R.',
     template: '%s | Wheels Auto Service',
   },
   description:
-    'Service auto autorizat R.A.R. în Clinceni, Ilfov: vulcanizare, geometrie roți, revizii cu schimb ulei și filtre, încărcare aer condiționat, mici reparații. Sună: +40 750 207 089.',
+    'Service vulcanizare autorizat R.A.R. în Clinceni și Bragadiru, Ilfov: geometrie roți, revizii cu schimb ulei și filtre, încărcare aer condiționat, mici reparații. Sună: +40 750 207 089.',
   applicationName: 'Wheels Auto Service',
   formatDetection: { telephone: false },
   robots: { index: true, follow: true },

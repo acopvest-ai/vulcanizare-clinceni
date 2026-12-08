@@ -9,6 +9,8 @@ export const BUSINESS = {
   phoneLink: '+40750207089',
   whatsapp: '40750207089',
   locality: 'Clinceni',
+  /** Towns the workshop serves. The street address stays in Clinceni. */
+  area: 'Clinceni și Bragadiru',
   region: 'Ilfov',
   street: 'Șoseaua Clinceni 16a',
   road: 'DJ401',
@@ -36,7 +38,7 @@ export const postalAddress = {
   addressCountry: 'RO',
 }
 
-export const DEFAULT_WA_MESSAGE = 'Bună ziua! Aș vrea să programez mașina la Wheels Auto Service Clinceni.'
+export const DEFAULT_WA_MESSAGE = 'Bună ziua! Aș vrea să programez mașina la Wheels Auto Service, vulcanizare Clinceni și Bragadiru.'
 
 export const whatsappLink = (message: string = DEFAULT_WA_MESSAGE) =>
   `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(message)}`

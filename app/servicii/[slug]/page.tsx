@@ -126,7 +126,7 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         <div className="container svc-rar-inner">
           <RarSeal />
           <p className="svc-rar-text" data-fill>
-            Lucrare făcută într-un service <span className="accent">autorizat R.A.R.</span> din Clinceni. Îți spunem prețul înainte și lucrăm doar după ce confirmi.
+            Lucrare făcută într-un service <span className="accent">autorizat R.A.R.</span> din Clinceni, pentru Clinceni și Bragadiru. Îți spunem prețul înainte și lucrăm doar după ce confirmi.
           </p>
         </div>
       </Reveal>

@@ -13,7 +13,7 @@ export function Brand() {
         <img className="brand-logo-light" src="/brand/was-logo-light.svg" alt="" width={1140} height={520} />
       </span>
       <span className="brand-text">
-        <small>Clinceni · Autorizat R.A.R.</small>
+        <small>Clinceni · Bragadiru · Autorizat R.A.R.</small>
       </span>
     </Link>
   )
@@ -95,7 +95,7 @@ export function SiteFooter() {
       </p>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} {BUSINESS.name}</span>
-        <span>Service auto autorizat R.A.R. · Clinceni, Ilfov</span>
+        <span>Service vulcanizare autorizat R.A.R. · Clinceni și Bragadiru</span>
       </div>
     </footer>
   )
